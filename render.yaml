@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: sculpter-ai
+    runtime: node
+    plan: free
+    buildCommand: "npm install"
+    startCommand: "node server.mjs"
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: ACCESS_CODE
+        sync: false
+      - key: OPENAI_BASE_URL
+        value: https://api.evolink.ai
+      - key: OPENAI_IMAGE_MODEL
+        value: gpt-image-2
+      - key: OPENAI_IMAGE_SIZE
+        value: 1024x1024
+      - key: DAILY_IMAGE_LIMIT
+        value: "100"
+      - key: DATA_DIR
+        value: ./runtime
